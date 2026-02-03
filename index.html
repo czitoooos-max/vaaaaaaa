@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Czy zostaniesz moją Walentynką?</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #ffe6e6;
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            margin: 0;
+            overflow: hidden; /* Zapobiega przewijaniu, gdy przycisk ucieka */
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            width: 80%;
+            max-width: 400px;
+            z-index: 1;
+        }
+        h1 { color: #ff4d4d; font-size: 24px; }
+        .buttons { 
+            margin-top: 30px; 
+            display: flex; 
+            justify-content: center; 
+            gap: 20px;
+            min-height: 60px;
+        }
+        button {
+            padding: 15px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            touch-action: none; /* Ważne dla smartfonów */
+        }
+        #yes { background-color: #ff4d4d; color: white; }
+        #no { 
+            background-color: #ccc; 
+            color: white; 
+            position: relative; 
+            transition: left 0.2s ease, top 0.2s ease;
+        }
+        #message { 
+            display: none; 
+            margin-top: 20px; 
+            font-size: 24px; 
+            color: #ff4d4d; 
+            font-weight: bold; 
+            animation: heartBeat 1.2s infinite;
+        }
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="question">Czy będziesz moją Walentynką? ❤️</h1>
+        <div class="buttons" id="button-group">
+            <button id="yes" onclick="answerYes()">TAK</button>
+            <button id="no" onmouseover="moveButton()" ontouchstart="moveButton(event)">NIE</button>
+        </div>
+        <div id="message">Wiedziałem! 😍 Do zobaczenia! ❤️</div>
+    </div>
+
+    <script>
+        function answerYes() {
+            document.getElementById('message').style.display = 'block';
+            document.getElementById('button-group').style.display = 'none';
+            document.getElementById('question').innerText = "Hura!";
+        }
+
+        function moveButton(e) {
+            if (e) e.preventDefault(); // Blokuje domyślne kliknięcie na smartfonie
+            
+            const btn = document.getElementById('no');
+            btn.style.position = 'fixed'; // Zmieniamy na fixed, żeby latał po całym ekranie
+
+            // Obliczamy bezpieczny obszar (szerokość okna - szerokość przycisku)
+            const maxX = window.innerWidth - btn.offsetWidth;
+            const maxY = window.innerHeight - btn.offsetHeight;
+
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+
+            btn.style.left = randomX + 'px';
+            btn.style.top = randomY + 'px';
+        }
+    </script>
+</body>
+</html>
